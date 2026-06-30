@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Poetry Generator</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="header">
+        <h1>✨ AI Poetry Generator ✨</h1>
+        <p>Generate beautiful poems instantly using <strong>Google Gemini AI</strong></p>
+    </div>
+
+    <form method="POST">
+
+        <label>Theme</label>
+        <input
+            type="text"
+            name="theme"
+            placeholder="Enter poem theme"
+            required>
+
+        <label>Emotion</label>
+
+        <select name="emotion">
+            <option>Happy</option>
+            <option>Sad</option>
+            <option>Love</option>
+            <option>Motivational</option>
+            <option>Friendship</option>
+        </select>
+
+        <label>Poetry Style</label>
+
+        <select name="style">
+            <option>Romantic</option>
+            <option>Nature</option>
+            <option>Haiku</option>
+            <option>Free Verse</option>
+        </select>
+
+        <label>Poem Length</label>
+
+        <select name="length">
+            <option>Short</option>
+            <option>Medium</option>
+            <option>Long</option>
+        </select>
+
+        <button type="submit">
+            ✨ Generate Poem
+        </button>
+
+    </form>
+
+    <div class="stats">
+
+        <div class="stat-card">
+            <h3>🤖</h3>
+            <p>AI Powered</p>
+        </div>
+
+        <div class="stat-card">
+            <h3>💾</h3>
+            <p>SQLite Database</p>
+        </div>
+
+        <div class="stat-card">
+            <h3>📄</h3>
+            <p>PDF & TXT Export</p>
+        </div>
+
+    </div>
+
+    {% if poem %}
+
+    <div class="output">
+
+        <h2>📝 Generated Poem</h2>
+
+        <pre>{{ poem }}</pre>
+
+        <button type="button" onclick="copyPoem()">
+            📋 Copy Poem
+        </button>
+
+        <form action="/download_txt" method="POST">
+            <input type="hidden" name="poem" value="{{ poem }}">
+            <button type="submit">
+                📄 Download TXT
+            </button>
+        </form>
+
+        <form action="/download_pdf" method="POST">
+            <input type="hidden" name="poem" value="{{ poem }}">
+            <button type="submit">
+                📕 Download PDF
+            </button>
+        </form>
+
+    </div>
+
+    {% endif %}
+
+    <hr>
+
+    <div class="history-header">
+
+        <h2>📚 Saved Poems History</h2>
+
+        <form action="/clear_history" method="POST">
+
+            <button class="clear-btn" type="submit">
+
+                🗑 Clear History
+
+            </button>
+
+        </form>
+
+    </div>
+
+    {% if poems %}
+
+        {% for poem_item in poems %}
+
+        <div class="poem-card">
+
+            <h3>{{ poem_item.theme if poem_item.theme else "Untitled" }}</h3>
+
+            <p><strong>Emotion:</strong> {{ poem_item.emotion }}</p>
+
+            <p><strong>Style:</strong> {{ poem_item.style }}</p>
+
+            <p><strong>Length:</strong> {{ poem_item.length }}</p>
+
+            <pre>{{ poem_item.poem }}</pre>
+
+            <small>{{ poem_item.created_at }}</small>
+
+            <form
+                action="/delete_poem/{{ poem_item.id }}"
+                method="POST"
+                onsubmit="return confirm('Delete this poem?');">
+
+                <button class="delete-btn" type="submit">
+
+                    🗑 Delete
+
+                </button>
+
+            </form>
+
+        </div>
+
+        {% endfor %}
+
+    {% else %}
+
+        <p>No poems generated yet.</p>
+
+    {% endif %}
+
+</div>
+
+<footer>
+
+    <hr>
+
+    <p><strong>Developed by Jahnavi</strong></p>
+
+    <p>AI Poetry Generator using Flask, SQLite and Google Gemini AI</p>
+
+</footer>
+
+<script src="{{ url_for('static', filename='script.js') }}"></script>
+
+</body>
+</html>
