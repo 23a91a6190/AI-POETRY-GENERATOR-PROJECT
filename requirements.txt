@@ -28,4 +28,3 @@ sniffio==1.3.1
 typing-extensions==4.15.0
 urllib3==2.7.0
 Werkzeug==3.1.8
-https://stackblitz.com/storage/blobs/redirect/eyJfcmFpbHMiOnsiZGF0YSI6MTgxMjY1NDExLCJwdXIiOiJibG9iX2lkIn19--1e5d528fd192e1dbbd691250070e30441598a26e/requirements.txt
