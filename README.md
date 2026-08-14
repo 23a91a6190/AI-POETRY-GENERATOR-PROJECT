@@ -63,7 +63,7 @@ AI_Poetry_Generator/
 ### 1. Clone the repository
 
 ```bash
-git clone https://github.com/yourusername/AI_Poetry_Generator.git
+git clone https://github.com/Jahnavi/AI_Poetry_Generator.git
 ```
 
 ### 2. Open the project

@@ -1,3 +1,6 @@
+import os
+import tempfile
+
 from flask import Flask, render_template, request, send_file
 from poetry import generate_poem
 
@@ -67,17 +70,25 @@ def download_txt():
 
     poem = request.form["poem"]
 
-    filename = "poem.txt"
+    fd, filepath = tempfile.mkstemp(suffix=".txt")
+    os.close(fd)
 
-    with open(filename, "w", encoding="utf-8") as file:
+    with open(filepath, "w", encoding="utf-8") as file:
         file.write(poem)
 
-    return send_file(
-        filename,
+    response = send_file(
+        filepath,
         as_attachment=True,
         download_name="poem.txt",
         mimetype="text/plain"
     )
+
+    try:
+        os.remove(filepath)
+    except OSError:
+        pass
+
+    return response
 
 
 @app.route("/download_pdf", methods=["POST"])
@@ -85,9 +96,10 @@ def download_pdf():
 
     poem = request.form["poem"]
 
-    filename = "poem.pdf"
+    fd, filepath = tempfile.mkstemp(suffix=".pdf")
+    os.close(fd)
 
-    doc = SimpleDocTemplate(filename)
+    doc = SimpleDocTemplate(filepath)
     styles = getSampleStyleSheet()
 
     story = []
@@ -100,12 +112,19 @@ def download_pdf():
 
     doc.build(story)
 
-    return send_file(
-        filename,
+    response = send_file(
+        filepath,
         as_attachment=True,
         download_name="poem.pdf",
         mimetype="application/pdf"
     )
+
+    try:
+        os.remove(filepath)
+    except OSError:
+        pass
+
+    return response
 
 
 @app.route("/clear_history", methods=["POST"])
